@@ -14,10 +14,10 @@
 
 | File | Use |
 |---|---|
-| `diffbell-mark.svg` | The bell with the removed line cut out, and the added line and clapper in amber. The web header and anything 20 px and up. Fixed colours. |
-| `diffbell-tile.svg` | The app tile: teal, white bell centred (the removed line shows teal), amber added line and clapper. App icons. |
-| `diffbell-avatar-512.png` | The tile as a full-bleed square, for the Telegram bot picture (Telegram crops it to a circle). |
-| `diffbell-icon-1024.png` | The tile with rounded corners, app-icon size. |
+| `diffbell-mark.svg` | The sculpted bell with a removed diff line (`−` + short line) cut out, and an added diff line (`+` + longer line) and clapper in amber. The web header and anything 20 px and up. Fixed colours. |
+| `diffbell-tile.svg` | The app tile: continuous-curvature deep-teal squircle with subtle top lighting, elevated pearl-white bell centred (the removed diff line shows teal), amber added diff line and clapper. App icons. |
+| `diffbell-avatar-512.png` | The tile rendered full-bleed square (`marks.py --square`), for the Telegram bot picture (Telegram crops it to a circle). |
+| `diffbell-icon-1024.png` | The squircle tile with transparent corners, app-icon size. |
 | `diffbell-lockup.svg` / `diffbell-lockup-dark.svg` | Mark + wordmark, for light and dark backgrounds. |
 | `diffbell-wordmark.svg` | "Diffbell" alone, `currentColor`. |
 | `static/favicon.svg` | The small mark: the bell with one amber band, for 16 px. |
@@ -56,9 +56,10 @@ Font License (`Figtree-OFL.txt`), kept here for credit.
 
 ## Rebuilding
 
-- `make brand` writes every SVG copy of the mark from `tools/marks.py`, then the
-  PNGs (needs `brew install librsvg`; `rsvg-convert` must be on PATH, Homebrew's is
-  in `/opt/homebrew/bin`). Change the mark only in `tools/marks.py`.
-- Wordmark and lockups: see the docstring of `tools/wordmark.py` (it takes the mark
-  from `tools/marks.py`). Afterwards, copy the
-  new wordmark path into `icons.svg`'s `#diffbell-wordmark`; the tests catch a mismatch.
+- `make brand` writes every SVG copy of the mark (including the lockups' mark group)
+  from `tools/marks.py`, then renders the PNGs (needs `brew install librsvg`;
+  `rsvg-convert` must be on PATH, Homebrew's is in `/opt/homebrew/bin`). Change the mark
+  only in `tools/marks.py`.
+- Wordmark outlines: see the docstring of `tools/wordmark.py` (it takes the mark from
+  `tools/marks.py`). Afterwards, copy the new wordmark path into `icons.svg`'s
+  `#diffbell-wordmark`; the tests catch a mismatch.
